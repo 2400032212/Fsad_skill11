@@ -24,7 +24,7 @@ public class StudentController {
 	
 	
 	//get all the students 
-	//localhost:8081/students
+	//localhost:8082/students
 	@GetMapping("/students")
 	public List<Student>getAllStudents(){
 		List<Student> students = repo.findAll();
@@ -32,7 +32,7 @@ public class StudentController {
 		return students;
 	}
 	
-	//localhost:8081/students/1
+	//localhost:8082/students/1
 	@GetMapping("/students/{id}")
 	public Student getStudent(@PathVariable int id) {
 	
@@ -40,7 +40,7 @@ public class StudentController {
 		return student;
 	}
 	
-	@PostMapping("/students/add")
+	@PostMapping("/addStudent")
 	@ResponseStatus(code = HttpStatus.CREATED)
 	public void createStudent(@RequestBody Student student) {
 		
